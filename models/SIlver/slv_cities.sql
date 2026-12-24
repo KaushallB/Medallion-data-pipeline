@@ -1,0 +1,14 @@
+{{ config (materialized = 'table', schema = "SILVER")}}
+
+SELECT
+    RAW_DATA:CITY::VARCHAR AS CITY, -- (COLUMN: JSON OBJECT)
+    RAW_DATA:COUNTRY::VARCHAR AS COUNTRY,
+    RAW_DATA:CONTINENT::VARCHAR AS CONTINENT,
+
+    _INGESTED_AT,
+    _SOURCE_TABLE,
+    _BATCH_ID
+
+FROM {{ source('bronze', 'cities_raw') }}
+
+WHERE RAW_DATA:CITY IS NOT NULL
